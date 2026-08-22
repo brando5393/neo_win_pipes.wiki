@@ -5,7 +5,10 @@
 If you installed the [Windows `.msi`](Installation), select **neo_win_pipes**
 in your screen saver settings and it just works like any other
 screensaver — it goes fullscreen after your configured idle time, and
-exits on any key press, click, or mouse movement.
+exits on any key press, click, or mouse movement. With more than one
+monitor connected, it opens on every display by default, each with its own
+independent scene — see [Configuration](Configuration#multi-monitor) to
+switch to primary-display-only instead.
 
 On Linux, select **Neo Pipes** in `xscreensaver-demo` (see
 [Installation](Installation)).
@@ -27,6 +30,7 @@ What's in the drawer:
   that set palette, style, and speed together. Anything a theme sets can
   still be tweaked individually afterward.
 - **Pipe style & count**, **Pipe behavior**, **Speed & camera**,
+  **Multi-monitor**,
   **Color palette**, **Grid size & reset** — see [Configuration](Configuration)
   for exactly what each of these controls.
 - **Reset to defaults** / **Export…** / **Import…** — export your current

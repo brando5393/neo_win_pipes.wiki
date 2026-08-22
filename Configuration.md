@@ -43,6 +43,16 @@ a starting point, not a lock.
   grid, on by default; can be disabled for a fixed viewpoint. **Orbit
   speed** controls how fast when enabled.
 
+## Multi-monitor
+
+Only affects the actual fullscreen screensaver, not this live preview.
+
+- **All displays** (default) — one independent instance per connected
+  display, each with its own random scene rather than a mirror of the
+  others.
+- **Primary display only** — just one screen renders; others are left
+  showing whatever was already on them.
+
 ## Color palette
 
 Pick from preset palettes or edit individual colors. **Lock colors across

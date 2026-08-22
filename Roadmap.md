@@ -51,8 +51,11 @@ was written at all until there's a way to actually compile and test it.
 
 - No live resize handling yet for the `/p` preview thumbnail on Windows
   (assumed fixed-size for the settings dialog's lifetime).
-- Multi-monitor behavior (span vs. independent instance per display) not
-  addressed on any platform yet.
+- **Multi-monitor — shipped**: one independent instance per display by
+  default (a Pipes Settings toggle switches to primary-display-only). Only
+  physically verified on this project's single-monitor dev machine so far
+  — the multiple-displays case is unit-tested and code-reviewed, not yet
+  watched on real hardware with more than one screen.
 - No code-signing certificate — Windows SmartScreen will warn on first
   run/update. Deliberately out of scope for a free hobby project unless
   that changes (a certificate costs real money).
