@@ -1,0 +1,58 @@
+# Roadmap
+
+Condensed status. The repository's own
+[`docs/ROADMAP.md`](https://github.com/brando5393/neo_win_pipes/blob/main/docs/ROADMAP.md)
+has the full, detailed history — this page is the summary.
+
+## Windows — done
+
+Real, tested, shipped: the `.scr` contract (`/s` fullscreen, `/c` opens
+settings, `/p <hwnd>` embeds a live preview into the screensaver picker's
+thumbnail), a real `.msi` installer, and an in-app updater that checks
+GitHub Releases in the background.
+
+## Linux — real code, one honest gap left
+
+`pipes-xscreensaver` genuinely renders now: it opens a real X11
+connection, resolves the window xscreensaver's driver hands it (or the
+root window for manual testing), and reuses the exact same simulation and
+rendering pipeline the Windows screensaver uses. A real `.deb` (the hack
+plus the settings app) and a `pipes-settings`-only AppImage both build
+successfully.
+
+**What's actually been verified**: it compiles, type-checks, and passes
+`clippy` with warnings-as-errors — against a real Ubuntu CI runner, not
+just assumed to work. The `.deb`'s contents have been inspected directly
+(`dpkg-deb --info`/`--contents`) and match the intended file layout
+exactly.
+
+**What hasn't**: nobody has installed it on a real Linux machine with a
+display and a GPU and watched a window actually render. This project
+treats "compiles and lints clean in CI" and "confirmed working on a real
+screen" as two genuinely different claims, and won't say the second until
+it's true. If you have Linux hardware and are willing to try it, that's
+the single most valuable thing you could report back.
+
+Also unconfirmed: the exact behavior of `xscreensaver`'s driver when it
+actually launches a hack (the config XML was built from xscreensaver's
+own real upstream examples, not guessed, but the driver's live invocation
+behavior is still unconfirmed against a real install).
+
+## macOS — not started
+
+No code exists at all, not even argument parsing. A `.saver` bundle needs
+Objective-C/Cocoa bridging and Xcode's toolchain to build a proper bundle
+— neither of which this project's development machine has any way to do.
+This is the most honest gap in the project: rather than write
+speculative, unbuildable, unverifiable Swift/Objective-C glue, nothing
+was written at all until there's a way to actually compile and test it.
+
+## Known smaller items
+
+- No live resize handling yet for the `/p` preview thumbnail on Windows
+  (assumed fixed-size for the settings dialog's lifetime).
+- Multi-monitor behavior (span vs. independent instance per display) not
+  addressed on any platform yet.
+- No code-signing certificate — Windows SmartScreen will warn on first
+  run/update. Deliberately out of scope for a free hobby project unless
+  that changes (a certificate costs real money).
