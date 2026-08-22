@@ -7,8 +7,9 @@ in your screen saver settings and it just works like any other
 screensaver — it goes fullscreen after your configured idle time, and
 exits on any key press, click, or mouse movement. With more than one
 monitor connected, it opens on every display by default, each with its own
-independent scene — see [Configuration](Configuration#multi-monitor) to
-switch to primary-display-only instead.
+independent scene — see [Configuration](Configuration#multi-monitor) for
+the "one big screen" option (pipes travel across displays) or to switch to
+primary-display-only instead.
 
 On Linux, select **Neo Pipes** in `xscreensaver-demo` (see
 [Installation](Installation)).

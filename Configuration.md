@@ -47,9 +47,15 @@ a starting point, not a lock.
 
 Only affects the actual fullscreen screensaver, not this live preview.
 
-- **All displays** (default) — one independent instance per connected
-  display, each with its own random scene rather than a mirror of the
-  others.
+- **Independent per display** (default) — one independent instance per
+  connected display, each with its own random scene rather than a mirror
+  of the others.
+- **One big screen** — a single shared scene, with pipes visually
+  traveling from one monitor onto the next instead of each screen showing
+  something unrelated. Works best with matching-resolution displays
+  arranged in your OS's display settings to match how they actually sit on
+  your desk — a mismatched arrangement just looks like a differently
+  cropped view of the same wide scene, not broken.
 - **Primary display only** — just one screen renders; others are left
   showing whatever was already on them.
 
