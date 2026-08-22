@@ -35,10 +35,13 @@ What's in the drawer:
 - **Report Issue / Feedback…** — opens a small popup where you can pick a
   category (Bug / Feature request / Question), write a title and
   description, and it opens a pre-filled GitHub issue in your browser
-  with the right label already applied. You'll still need a GitHub
-  account to actually submit it, and nothing is sent anywhere until you
-  click "Submit new issue" on the page that opens — this app itself never
-  transmits your report anywhere on its own.
+  with the right label already applied. For a Bug report, there's an
+  optional (on by default) checkbox to include recent log output — your
+  home directory path is redacted first, best-effort — since logs are
+  usually the single most helpful thing in a bug report. You'll still
+  need a GitHub account to actually submit it, and nothing is sent
+  anywhere until you click "Submit new issue" on the page that opens —
+  this app itself never transmits your report anywhere on its own.
 
 ### If something goes wrong
 

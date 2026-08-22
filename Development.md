@@ -76,6 +76,11 @@ change:
   looking, not by reading the code or passing `cargo test` — compiling and
   passing tests is necessary but not sufficient for anything involving a
   window, an event loop, or native platform APIs.
+- **Check whether the [splash site](https://neowinpipes.com) needs
+  updating** for anything genuinely user-facing (a new feature, a
+  platform going from unverified to working, a new install method). It's
+  a hand-maintained static site (`site/` in the repo) — nothing keeps it
+  in sync with this wiki or the docs automatically.
 
 Full technical rationale for all of the above lives in the repository's
 own [`docs/`](https://github.com/brando5393/neo_win_pipes/tree/main/docs)

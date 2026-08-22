@@ -1,5 +1,9 @@
 # Neo Pipes
 
+**[neowinpipes.com](https://neowinpipes.com)** — the project's splash
+page, with download links and screenshots. This wiki is the deeper
+reference; that site is the quick front door.
+
 A modern, cross-platform recreation of the classic Windows "3D Pipes"
 screensaver, written in Rust. Colored pipes grow through a 3D grid one
 segment at a time — mostly straight, occasionally turning at a ball or
