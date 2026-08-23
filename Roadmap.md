@@ -61,3 +61,26 @@ was written at all until there's a way to actually compile and test it.
 - No code-signing certificate — Windows SmartScreen will warn on first
   run/update. Deliberately out of scope for a free hobby project unless
   that changes (a certificate costs real money).
+- **Custom installer artwork — shipped**: the Windows `.msi`'s welcome
+  screen and progress banner show real pipes screenshots instead of WiX's
+  generic default graphic, with light-colored text fixed to stay readable
+  over the dark art (the default black text was briefly, genuinely
+  unreadable there — caught by actually running the wizard, not just
+  reading the XML).
+- **Download checksum verification — shipped**: the auto-updater checks a
+  downloaded installer's SHA-256 against GitHub's own record for that
+  file before running it; the same checksums are shown on the splash
+  site. See [SECURITY.md](https://github.com/brando5393/neo_win_pipes/blob/main/SECURITY.md).
+- **Native update toast — shipped but not yet visually confirmed**: a
+  real Windows toast notification (not just the in-app banner) fires
+  when an update is found. It's wired up per Microsoft's documented
+  requirements for this to work at all, but actually seeing it render
+  needs a real elevated install (a Start Menu shortcut has to exist
+  first) — which needs a human UAC click-through this project's tooling
+  can't automate.
+- **GPU device-loss crash, found 2026-08-23**: `pipes-settings` hit a
+  real `wgpu` "Parent device is lost" panic after running ~12 minutes on
+  a Windows-on-ARM64 (Qualcomm Adreno) machine. The app's existing
+  fatal-error dialog caught it correctly instead of silently vanishing,
+  but graceful recovery (recreating the GPU device instead of showing
+  that dialog) isn't implemented yet. See `docs/ROADMAP.md` in the repo.

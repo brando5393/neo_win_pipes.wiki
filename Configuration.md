@@ -61,10 +61,13 @@ Only affects the actual fullscreen screensaver, not this live preview.
 
 ## Color palette
 
-Pick from preset palettes or edit individual colors. **Lock colors across
-resets** makes color/style assignment cycle deterministically by spawn
-order instead of randomizing, so every generation reproduces an identical
-pattern rather than a fresh random look each time the grid clears.
+Pick from preset palettes or edit individual colors — click a swatch for
+the color picker, or type a hex code (`#22d3ee`) or `R, G, B` values
+directly into the fields next to it for an exact brand/reference color.
+**Lock colors across resets** makes color/style assignment cycle
+deterministically by spawn order instead of randomizing, so every
+generation reproduces an identical pattern rather than a fresh random
+look each time the grid clears.
 
 ## Grid size & reset
 

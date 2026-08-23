@@ -12,6 +12,12 @@ It's unsigned (no code-signing certificate — see [Roadmap](Roadmap) for
 why), so Windows SmartScreen may warn on first run or update. That's a
 cost/bureaucracy issue, not a security one; the source is entirely public
 in this repository if you want to verify what it does before installing.
+Every release file also has a SHA-256 checksum you can verify yourself —
+shown on the [splash site](https://neowinpipes.com)'s "Verify your
+download" panel — and the in-app updater checks it automatically before
+running a downloaded installer. See
+[SECURITY.md](https://github.com/brando5393/neo_win_pipes/blob/main/SECURITY.md)
+for the full policy, including how to report a vulnerability.
 
 ### Why isn't macOS supported yet?
 

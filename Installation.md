@@ -21,7 +21,12 @@
 
 Once installed, **Pipes Settings** checks for updates in the background
 each time you open it and offers a one-click **Update Now** banner when a
-newer version is available.
+newer version is available — plus a native Windows toast notification the
+first time, clickable to bring the window to the front. The downloaded
+installer's checksum is verified against GitHub's own record for that
+file before it ever runs; see
+[SECURITY.md](https://github.com/brando5393/neo_win_pipes/blob/main/SECURITY.md)
+for what that does and doesn't protect against.
 
 ## Linux
 

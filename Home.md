@@ -47,7 +47,9 @@ For implementation-level detail (why things are built the way they are,
 not just what they do), the repository's own [`docs/`](https://github.com/brando5393/neo_win_pipes/tree/main/docs)
 folder goes deeper than this wiki does on purpose — this wiki is the
 user/contributor-facing front door, `docs/ARCHITECTURE.md` and friends are
-the engineering record.
+the engineering record. Found a security issue, or curious what's
+actually verified about download integrity? See
+[SECURITY.md](https://github.com/brando5393/neo_win_pipes/blob/main/SECURITY.md).
 
 ## License
 
