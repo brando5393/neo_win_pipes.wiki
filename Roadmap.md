@@ -78,9 +78,14 @@ was written at all until there's a way to actually compile and test it.
   needs a real elevated install (a Start Menu shortcut has to exist
   first) — which needs a human UAC click-through this project's tooling
   can't automate.
-- **GPU device-loss crash, found 2026-08-23**: `pipes-settings` hit a
-  real `wgpu` "Parent device is lost" panic after running ~12 minutes on
-  a Windows-on-ARM64 (Qualcomm Adreno) machine. The app's existing
-  fatal-error dialog caught it correctly instead of silently vanishing,
-  but graceful recovery (recreating the GPU device instead of showing
-  that dialog) isn't implemented yet. See `docs/ROADMAP.md` in the repo.
+- **GPU device-loss crash, found 2026-08-23, fixed and verified the same
+  day**: `pipes-settings` hit a real `wgpu` "Parent device is lost" panic
+  after running ~12 minutes on a Windows-on-ARM64 (Qualcomm Adreno)
+  machine. Fixed by catching the panic at its source and marking the GPU
+  device as permanently lost, so every render/resize call after that just
+  gets skipped instead of crashing again — verified by deliberately
+  reproducing the exact same crash against a real build and confirming
+  the app survives, the window stays open (showing its last good frame,
+  not resuming live rendering — true hot recovery is still a possible
+  future improvement), and no error dialog interrupts the user. See
+  `docs/ROADMAP.md` in the repo for the full technical writeup.
