@@ -71,13 +71,14 @@ was written at all until there's a way to actually compile and test it.
   downloaded installer's SHA-256 against GitHub's own record for that
   file before running it; the same checksums are shown on the splash
   site. See [SECURITY.md](https://github.com/brando5393/neo_win_pipes/blob/main/SECURITY.md).
-- **Native update toast — shipped but not yet visually confirmed**: a
-  real Windows toast notification (not just the in-app banner) fires
-  when an update is found. It's wired up per Microsoft's documented
-  requirements for this to work at all, but actually seeing it render
-  needs a real elevated install (a Start Menu shortcut has to exist
-  first) — which needs a human UAC click-through this project's tooling
-  can't automate.
+- **Native update toast — shipped, click-through bug found and fixed**:
+  a real Windows toast notification (not just the in-app banner) fires
+  when an update is found. A real user confirmed the toast itself
+  displays correctly on a real install, but reported that clicking it
+  didn't open Pipes Settings. Root cause: the toast object was being
+  dropped immediately after being shown, and its click event only works
+  for as long as that object stays alive — fixed by keeping it alive for
+  the life of the app. Not yet re-confirmed against a real install.
 - **GPU device-loss crash, found 2026-08-23, fixed and verified the same
   day**: `pipes-settings` hit a real `wgpu` "Parent device is lost" panic
   after running ~12 minutes on a Windows-on-ARM64 (Qualcomm Adreno)
