@@ -49,6 +49,12 @@ was written at all until there's a way to actually compile and test it.
 
 ## Known smaller items
 
+- **In-app performance benchmark — shipped**: Pipes Settings' Performance
+  section runs the live renderer through three progressively heavier
+  preset scenes and measures real per-frame time on your own GPU, with
+  results exportable as text or a branded PDF. See
+  [Installation](Installation)'s system requirements section for what
+  it's for and some real numbers from this project's own dev hardware.
 - **True chrome material — shipped**: pipes now reflect a procedural sky
   environment (a hand-rolled analytic gradient, not a texture/cubemap
   asset) sampled by a real per-fragment reflection vector off the actual

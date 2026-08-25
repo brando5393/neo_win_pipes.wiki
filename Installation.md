@@ -1,5 +1,22 @@
 # Installation
 
+## System requirements
+
+This project is deliberately lightweight, so requirements are modest —
+any GPU with Vulkan/DirectX 12/Metal support from roughly the last decade
+(integrated graphics included) and any CPU from the same era. On the
+modest end of what's actually been measured — a Qualcomm Adreno X1-85
+(an ARM64 laptop's integrated GPU) — the shipped defaults render at
+~350 FPS, and a deliberately heavy stress scene (a 64³ grid, 150 pipes at
+once) still holds ~158 FPS. See the repo's
+[docs/USAGE.md](https://github.com/brando5393/neo_win_pipes/blob/main/docs/USAGE.md#system-requirements)
+for the full writeup.
+
+Rather than trust a number measured on someone else's machine, Pipes
+Settings has a **Run Benchmark** button (under Performance in the
+settings drawer) that tests your own real hardware and lets you export
+the result as text or PDF.
+
 ## Windows
 
 1. Download `neo_win_pipes.msi` from the [latest release](https://github.com/brando5393/neo_win_pipes/releases/latest).
