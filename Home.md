@@ -31,7 +31,7 @@ Status per platform, as of writing:
 | Platform | Status |
 |---|---|
 | **Windows** | Fully shipped. Real `.msi` installer, installs as an actual selectable screensaver, settings app, auto-update. See [Installation](Installation) and [Usage](Usage). |
-| **Linux** | Real X11 rendering code and a real `.deb`/AppImage exist, and everything compiles + lints clean on an actual Ubuntu CI runner — but nobody has yet installed it on a real machine with a display and GPU and watched a window render. Compiled-and-verified is not the same as watched-and-confirmed; see [Roadmap](Roadmap) for the exact distinction this project draws. |
+| **Linux** | Fully shipped and verified on real hardware. Real X11 rendering via `xscreensaver`, `.deb`/AppImage packages, confirmed rendering on an NVIDIA GPU through wgpu's Vulkan backend — both standalone and driven by a live `xscreensaver` daemon. See [Roadmap](Roadmap). |
 | **macOS** | Not started. No code at all — not even argument parsing — because there's currently no way to compile Objective-C/Swift or link a Mach-O binary from this project's development machine. |
 
 ## Wiki contents

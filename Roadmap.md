@@ -11,32 +11,32 @@ settings, `/p <hwnd>` embeds a live preview into the screensaver picker's
 thumbnail), a real `.msi` installer, and an in-app updater that checks
 GitHub Releases in the background.
 
-## Linux — real code, one honest gap left
+## Linux — done, verified on real hardware
 
-`pipes-xscreensaver` genuinely renders now: it opens a real X11
-connection, resolves the window xscreensaver's driver hands it (or the
-root window for manual testing), and reuses the exact same simulation and
-rendering pipeline the Windows screensaver uses. A real `.deb` (the hack
-plus the settings app) and a `pipes-settings`-only AppImage both build
+`pipes-xscreensaver` renders for real: it opens a real X11 connection,
+resolves the window xscreensaver's driver hands it (or the root window
+for manual testing), and reuses the exact same simulation and rendering
+pipeline the Windows screensaver uses. A real `.deb` (the hack plus the
+settings app) and a `pipes-settings`-only AppImage both build
 successfully.
 
-**What's actually been verified**: it compiles, type-checks, and passes
-`clippy` with warnings-as-errors — against a real Ubuntu CI runner, not
-just assumed to work. The `.deb`'s contents have been inspected directly
-(`dpkg-deb --info`/`--contents`) and match the intended file layout
-exactly.
+**What's been verified**: beyond compiling, type-checking, and passing
+`clippy` with warnings-as-errors on a real Ubuntu CI runner, this has now
+actually been watched rendering on real Linux hardware (NVIDIA RTX 3060
+Ti, wgpu Vulkan backend) — both into a bare X server's root window and
+into the window a live `xscreensaver` 6.08 daemon hands it.
 
-**What hasn't**: nobody has installed it on a real Linux machine with a
-display and a GPU and watched a window actually render. This project
-treats "compiles and lints clean in CI" and "confirmed working on a real
-screen" as two genuinely different claims, and won't say the second until
-it's true. If you have Linux hardware and are willing to try it, that's
-the single most valuable thing you could report back.
-
-Also unconfirmed: the exact behavior of `xscreensaver`'s driver when it
-actually launches a hack (the config XML was built from xscreensaver's
-own real upstream examples, not guessed, but the driver's live invocation
-behavior is still unconfirmed against a real install).
+That second case needed a real fix, contributed by
+[d4rkd0s](https://github.com/d4rkd0s): the daemon actually passes a hack
+*no command-line arguments at all* — only the `XSCREENSAVER_WINDOW`
+environment variable. The old argv-only parser fell back to the root
+window and drew behind xscreensaver's own saver window, producing a
+black screen. `pipes-xscreensaver` now reads both channels
+(`-window-id`/`-root` on argv, then `$XSCREENSAVER_WINDOW`, then root),
+with argv taking precedence — deliberately, since the daemon's own
+config XML convention puts `-root` on every invocation, so letting the
+environment lose to it would have reintroduced the same bug. See
+`docs/ROADMAP.md` in the repo for the full writeup.
 
 ## macOS — not started
 
@@ -49,6 +49,11 @@ was written at all until there's a way to actually compile and test it.
 
 ## Known smaller items
 
+- **True chrome material — shipped**: pipes now reflect a procedural sky
+  environment (a hand-rolled analytic gradient, not a texture/cubemap
+  asset) sampled by a real per-fragment reflection vector off the actual
+  orbiting camera, tinted toward each pipe's own color — replacing the
+  old fixed-view-vector Blinn-Phong specular that read as plain grey.
 - No live resize handling yet for the `/p` preview thumbnail on Windows
   (assumed fixed-size for the settings dialog's lifetime).
 - **Multi-monitor — shipped**: a three-way Pipes Settings toggle —
