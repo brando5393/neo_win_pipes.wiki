@@ -94,10 +94,15 @@ was written at all until there's a way to actually compile and test it.
   day**: `pipes-settings` hit a real `wgpu` "Parent device is lost" panic
   after running ~12 minutes on a Windows-on-ARM64 (Qualcomm Adreno)
   machine. Fixed by catching the panic at its source and marking the GPU
-  device as permanently lost, so every render/resize call after that just
-  gets skipped instead of crashing again — verified by deliberately
-  reproducing the exact same crash against a real build and confirming
-  the app survives, the window stays open (showing its last good frame,
-  not resuming live rendering — true hot recovery is still a possible
-  future improvement), and no error dialog interrupts the user. See
-  `docs/ROADMAP.md` in the repo for the full technical writeup.
+  device as lost, so every render/resize call after that just gets
+  skipped instead of crashing again.
+- **True GPU hot recovery — shipped and verified**, on top of the fix
+  above: instead of just freezing on the last good frame forever, the app
+  now rebuilds the GPU device/surface and everything built from them, and
+  actually resumes live rendering. Verified by deliberately triggering a
+  real device loss against a real build (not a hypothetical) and
+  screenshotting both `pipes-app` and `pipes-settings` rendering normally
+  again afterward — `pipes-settings`'s settings drawer (its own separate
+  `egui` UI layer) needed its own fix too, since it holds GPU resources
+  tied to the same device. See `docs/ROADMAP.md` in the repo for the full
+  technical writeup, including two real bugs this surfaced along the way.
