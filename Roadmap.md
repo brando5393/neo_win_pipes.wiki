@@ -56,10 +56,14 @@ was written at all until there's a way to actually compile and test it.
   old fixed-view-vector Blinn-Phong specular that read as plain grey.
 - **Elbow joints — shipped as a real smooth torus bend**: turns now bend
   through an actual curved tube instead of a plain sphere, rotated to
-  match each joint's real incoming/outgoing pipe directions. Caught one
-  real bug along the way: a pipe's very first move can itself count as a
-  "turn," which had no real predecessor to bend from and crashed —
-  fixed with a sphere fallback for that one case.
+  match each joint's real incoming/outgoing pipe directions. Caught three
+  real bugs along the way, each found by actually looking at a rendered
+  scene (a user reported the last two against real screenshots): a
+  pipe's very first move can itself count as a "turn" with no real
+  predecessor to bend from and crashed (fixed with a sphere fallback);
+  the tube's open ends looked hollow and curled-open (fixed by capping
+  them); and a round bend against a square pipe left a visible step at
+  the seam (fixed by keeping square pipes on the sphere too).
 - No live resize handling yet for the `/p` preview thumbnail on Windows
   (assumed fixed-size for the settings dialog's lifetime).
 - **Multi-monitor — shipped**: a three-way Pipes Settings toggle —
