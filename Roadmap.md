@@ -54,6 +54,12 @@ was written at all until there's a way to actually compile and test it.
   asset) sampled by a real per-fragment reflection vector off the actual
   orbiting camera, tinted toward each pipe's own color — replacing the
   old fixed-view-vector Blinn-Phong specular that read as plain grey.
+- **Elbow joints — shipped as a real smooth torus bend**: turns now bend
+  through an actual curved tube instead of a plain sphere, rotated to
+  match each joint's real incoming/outgoing pipe directions. Caught one
+  real bug along the way: a pipe's very first move can itself count as a
+  "turn," which had no real predecessor to bend from and crashed —
+  fixed with a sphere fallback for that one case.
 - No live resize handling yet for the `/p` preview thumbnail on Windows
   (assumed fixed-size for the settings dialog's lifetime).
 - **Multi-monitor — shipped**: a three-way Pipes Settings toggle —
